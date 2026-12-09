@@ -5,11 +5,11 @@
   const $ = selector => document.querySelector(selector);
   const NS = 'http://www.w3.org/2000/svg';
   const FINGERS = ['', 'thumb', 'index', 'middle', 'ring', 'little finger'];
-  // One octave, including the upper tonic. B-flat uses a 2-finger start;
-  // 4 is another common starting option, especially for continuing scales.
+  // Conventional one-octave patterns, including a stopping upper tonic.
+  // B-flat starts on 4 to match the main Hoffman Academy chart.
   const STANDARD = [1, 2, 3, 1, 2, 3, 4, 5];
   const F_PATTERN = [1, 2, 3, 4, 1, 2, 3, 4];
-  const B_FLAT = [2, 1, 2, 3, 1, 2, 3, 4];
+  const B_FLAT = [4, 1, 2, 3, 1, 2, 3, 4];
   const SCALE_FINGERS = {
     C: STANDARD, Cm: STANDARD, D: STANDARD, Dm: STANDARD,
     F: F_PATTERN, Fm: F_PATTERN, G: STANDARD, Am: STANDARD,
@@ -110,7 +110,7 @@
         : direction === 'round' ? [...ascending, ...ascending.slice(0, -1).reverse()] : ascending;
       text('#fingering-exercise-title', scaleLabel(key) + ' · one octave');
       const grouping = key.root === 'F' ? 'For F, pass the thumb after finger 4, from ' + ascending[3].name + ' to ' + ascending[4].name + '.'
-        : key.root === 'B♭' ? 'Start this one-octave B♭ pattern with finger 2. The thumb lands on C and F; finger 4 plays the upper B♭.'
+        : key.root === 'B♭' ? 'Use finger 4 on both B♭ notes, following the Hoffman Academy chart. The thumb lands on C and F.'
         : 'Going up, pass the thumb after finger 3, from ' + ascending[2].name + ' to ' + ascending[3].name + '.';
       text('#fingering-approach', grouping + ' Coming down, reverse the fingering and bring the longer finger over the thumb. Let the hand travel with the notes.');
       text('#fingering-pattern-label', 'One note at a time · ' + ({up: 'ascending', down: 'descending', round: 'up and back; upper tonic once'}[direction]));
