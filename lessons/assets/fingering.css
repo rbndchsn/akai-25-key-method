@@ -1,0 +1,51 @@
+/* Lesson 04: right-hand fingering, using the existing local course theme. */
+.fingering-intro{max-width:760px;color:var(--muted);line-height:1.75}
+.fingering-hand{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:20px 0 12px}
+.fingering-hand>div{display:flex;align-items:center;gap:10px;padding:13px 12px;background:var(--accent-soft);border:1px solid var(--border);border-radius:10px;min-width:0}
+.fingering-hand strong,.fingering-step-finger{display:inline-grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;background:var(--accent);color:#fff;font:800 15px/1 system-ui}
+.fingering-hand span{font-size:12px;font-weight:750}
+.fingering-reminder{font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 23px}
+.fingering-board{padding:24px;margin:23px 0;border:1px solid var(--border);border-radius:14px;background:var(--card);box-shadow:var(--shadow);min-width:0}
+.fingering-board h3{font-size:23px;line-height:1.3;letter-spacing:-.025em;margin:4px 0 10px}
+.fingering-board>p{font-size:13px;color:var(--muted);line-height:1.75}
+.fingering-board .controls-row{grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0}
+.fingering-board .piano-wrap{margin:18px 0 10px}
+.fingering-board .piano-wrap svg{min-width:610px}
+.fingering-board select:disabled{opacity:.55;cursor:default}
+.fingering-output{padding:18px 20px;background:var(--paper);border:1px solid var(--border);border-radius:11px;margin:16px 0}
+.fingering-output h4{font-size:21px;line-height:1.35;letter-spacing:-.025em;margin:7px 0}
+.fingering-output p{font-size:13px;line-height:1.7;color:var(--muted);margin:7px 0}
+.fingering-pattern{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:17px 0}
+.fingering-pattern button{display:flex;align-items:center;flex-direction:column;gap:7px;min-width:0;min-height:102px;padding:9px 4px;border:1px solid var(--border);border-radius:9px;background:var(--paper);color:var(--ink);font-family:inherit;cursor:pointer}
+.fingering-pattern button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.fingering-pattern button[aria-current="step"]{background:var(--accent-soft);border:2px solid var(--accent);padding:8px 3px}
+.fingering-pattern small{font:700 9px/1 ui-monospace,monospace;letter-spacing:.09em;color:var(--muted)}
+.fingering-step-note{font-size:13px;font-weight:800;white-space:nowrap}
+.fingering-step-finger{width:25px;height:25px;font-size:13px;background:var(--paper-deep);color:var(--ink);border:1px solid var(--border)}
+.fingering-pattern button[aria-current="step"] .fingering-step-finger{background:var(--gold);color:#173b36;border-color:var(--gold)}
+.fingering-navigation{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:16px 0}
+.fingering-navigation button{min-height:42px}
+.fingering-navigation button:disabled{opacity:.4;cursor:default}
+.fingering-status{border-left:4px solid var(--gold);padding:12px 16px;background:var(--accent-soft);border-radius:0 9px 9px 0;min-height:100px}
+.fingering-status strong{display:block;font-size:15px;line-height:1.6}
+.fingering-status p{font-size:13px;line-height:1.7;margin:6px 0;color:var(--ink)}
+.fingering-legend{display:flex;gap:17px;flex-wrap:wrap;font-size:11px;line-height:1.6;color:var(--muted)}
+.fingering-legend span{display:flex;align-items:center;gap:6px}
+.fingering-legend i{height:11px;width:11px;border-radius:3px;border:1px solid #a7b3a9;background:#c98d3a;display:inline-block}
+.fingering-legend .fingering-other{background:#b6dfce}
+.fingering-chord-controls{max-width:530px;margin:18px 0}
+.fingering-chord-controls label{display:flex;flex-direction:column;gap:7px;font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.07em;text-transform:uppercase}
+.fingering-chord-controls select{width:100%;max-width:100%;padding:12px;border:1px solid var(--border);border-radius:8px;color:var(--ink);background:var(--paper);font:650 13px system-ui;text-transform:none;letter-spacing:normal}
+.fingering-chord-map{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:0;margin:18px 0}
+.fingering-chord-map li{padding:14px 12px;background:var(--accent-soft);border:1px solid var(--border);border-radius:9px;min-width:0}
+.fingering-chord-map strong{display:block;font-size:19px;line-height:1.4;margin-bottom:5px}
+.fingering-chord-map span{font-size:12px;line-height:1.7;color:var(--ink)}
+.fingering-chord-board .fingering-output h4{font-size:28px}
+.fingering-practice{margin:22px 0}
+.fingering-practice h3{font-size:20px;margin-top:0}
+.fingering-sources{font-size:12px;line-height:1.8;color:var(--muted);margin-top:20px}
+.fingering-sources summary{cursor:pointer;font-weight:750;color:var(--accent)}
+.fingering-sources a{color:var(--accent)}
+@media(max-width:780px){.fingering-board{padding:18px 15px}.fingering-hand{gap:6px}.fingering-hand>div{flex-direction:column;padding:11px 4px;gap:7px}.fingering-hand span{font-size:10px}.fingering-pattern{grid-template-columns:repeat(4,minmax(0,1fr))}.fingering-chord-map{grid-template-columns:repeat(2,minmax(0,1fr))}.fingering-output{padding:15px}}
+@media(max-width:400px){.fingering-board .controls-row{grid-template-columns:1fr}.fingering-status{padding:11px 12px}.fingering-hand{gap:4px}.fingering-hand span{font-size:9px}.fingering-navigation{gap:6px}.fingering-navigation button{font-size:11px}}
+@media print{#fingering{break-inside:auto}.fingering-board{break-inside:auto;box-shadow:none;padding:12px;border-color:#999}.fingering-navigation,.fingering-sources{display:none}.fingering-pattern{grid-template-columns:repeat(8,minmax(0,1fr));break-inside:avoid}.fingering-pattern button{min-height:78px;print-color-adjust:exact}.fingering-board .piano-wrap svg{min-width:0}.fingering-output,.fingering-status,.fingering-chord-map,.fingering-hand{break-inside:avoid}.fingering-hand{grid-template-columns:repeat(5,minmax(0,1fr))}}
