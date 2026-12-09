@@ -31,8 +31,12 @@ const KEYS = [
  {id:'Cm',root:'C',mode:'minor',harmonica:'C diatonic harp: C minor is more specialized; bends or another harp may help'},
  {id:'D',root:'D',mode:'major',harmonica:'C harp: more specialized than C or G'},
  {id:'Dm',root:'D',mode:'minor',harmonica:'C harp: requires a specialized approach'},
+ {id:'F',root:'F',mode:'major',harmonica:'C harp: more specialized than C or G'},
+ {id:'Fm',root:'F',mode:'minor',harmonica:'C harp: requires a specialized approach'},
  {id:'G',root:'G',mode:'major',harmonica:'C harp: cross harp / second position, classic G blues'},
  {id:'Am',root:'A',mode:'minor',harmonica:'C harp: relative minor / fourth position can work'},
+ {id:'B♭',root:'B♭',mode:'major',harmonica:'C harp: more specialized than C or G'},
+ {id:'B♭m',root:'B♭',mode:'minor',harmonica:'C harp: requires a specialized approach'},
  {id:'B',root:'B',mode:'major',harmonica:'C harp: another key harmonica is more straightforward'},
  {id:'Bm',root:'B',mode:'minor',harmonica:'C harp: another key harmonica is more straightforward'}
 ];
