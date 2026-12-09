@@ -60,3 +60,11 @@ button,select,a{touch-action:manipulation}button{cursor:pointer}button:focus-vis
 @media(max-width:780px){.topbar{gap:7px}.breadcrumb{font-size:9px;letter-spacing:.055em}.actions{gap:4px}.actions .small-btn{padding:8px;font-size:11px}.paper{padding:22px 15px 62px}.hero{padding:33px 24px}.course-lead{grid-template-columns:1fr}.chapter-visual{padding:18px 15px}.lab-top h2{font-size:25px}.lesson-section>h2{font-size:26px}.bar-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.bar-tile{padding:10px;min-height:80px}.bar-tile strong{font-size:18px}.bar-tile small{font-size:11px}.harmonic-card{padding:15px 10px}.harmonic-card strong{font-size:19px}}
 @media(max-width:550px){.lessons-grid,.practice-grid-v2{grid-template-columns:1fr}.controls-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.lab-badge{display:none}.hero h1{font-size:36px}.harmonic-grid{gap:5px}.harmonic-card strong{font-size:16px;overflow-wrap:anywhere}.harmonic-card{min-height:160px}.guide-tone-grid{grid-template-columns:1fr}.guide-cell{min-height:80px}.example-chords{grid-template-columns:repeat(2,1fr)}.chapter-pager{grid-template-columns:1fr}.topbar .breadcrumb{display:none}.bar-nav strong{width:100%}}
 @media print{.side,.topbar,.chapter-pager,.actions,.menu-toggle{display:none!important}.page{display:block}.paper{padding:0;max-width:none}.hero{break-inside:avoid;color:white!important;print-color-adjust:exact}.section-card,.chapter-visual{break-inside:avoid;box-shadow:none}.bar-grid{break-inside:avoid}.chapter-visual,.section-card{border-color:#999}.lesson-section{break-before:auto}}
+
+/* Homepage vignette: leave all heading dimensions unchanged. */
+.hero.home-hero::before,.hero.home-hero::after{display:none}
+.hero.home-hero>.home-synth-art{position:absolute;top:64px;right:32px;width:180px;height:auto;z-index:1;pointer-events:none}
+@media(max-width:1350px){.hero.home-hero>.home-synth-art{width:80px;top:6px;right:24px}}
+@media(max-width:780px){.hero.home-hero>.home-synth-art{width:70px;top:6px;right:18px}}
+@media(max-width:550px){.hero.home-hero>.home-synth-art{width:58px;top:6px;right:16px}}
+@media(max-width:380px){.hero.home-hero>.home-synth-art{width:46px;top:6px;right:12px}}

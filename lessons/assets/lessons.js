@@ -1,4 +1,4 @@
-/* AKAI_How2 course interface | local-only, no persistence or network */
+/* Mini Keyboard Tutorials | local-only course interface */
 (() => {
 'use strict';
 const T=window.AKAITheory, $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
@@ -6,9 +6,9 @@ const option=(val,label,selected)=>`<option value="${val}" ${val===selected?'sel
 const N=(a)=>a.join(' · '), reg=()=>Number($('#register')?.value||48);
 const legend='<div class="legend"><span><i class="legend-root"></i>Root / tonic</span><span><i class="legend-chord"></i>Chord tones</span><span><i class="legend-scale"></i>Additional scale tones</span></div>';
 function setText(id,v){const e=$(id); if(e)e.textContent=v;}
-function showKeyboard(notes,warnings=[]){const svg=$('#keyboard-svg'); if(!svg)return; T.drawKeyboard(svg,notes,{start:reg()});const w=$('#range-warning'); if(w){w.hidden=!warnings.length;w.textContent=warnings.length?'Outside this illustrated 25-key window: '+warnings.join(', ')+'. Use Octave +/− on the actual Akai, or choose another inversion.':'';}}
-function keyboardFromVoicing(v){let a=v.notes.map((x,i)=>({...x,role:T.pc(x.midi)===T.parseNote(v.root)?'root':'chord'}));showKeyboard(a,T.formatOffboard(v.notes,reg()));setText('#keyboard-note-readout',N(v.notes.map(x=>x.display)));setText('#voicing-caption',`Suggested ${v.style==='shell'?'shell':(v.inversion?'inversion '+v.inversion:'root-position')} voicing; educational octave labels. Change the physical Akai register using its OCTAVE buttons.`);}
-function scaleView(root,kind){const names=T.scale(root,kind);const hi=T.scaleHighlights(names,root,reg());showKeyboard(hi,[]);setText('#keyboard-note-readout',N(names));setText('#voicing-caption',`Scale pitch classes across the 25-key window. The Akai does not automatically generate this scale.`);return names;}
+function showKeyboard(notes,warnings=[]){const svg=$('#keyboard-svg'); if(!svg)return; T.drawKeyboard(svg,notes,{start:reg()});const w=$('#range-warning'); if(w){w.hidden=!warnings.length;w.textContent=warnings.length?'Outside this illustrated 25-key window: '+warnings.join(', ')+'. Choose another inversion or adjust your Mini Keyboard playing register.':'';}}
+function keyboardFromVoicing(v){let a=v.notes.map((x,i)=>({...x,role:T.pc(x.midi)===T.parseNote(v.root)?'root':'chord'}));showKeyboard(a,T.formatOffboard(v.notes,reg()));setText('#keyboard-note-readout',N(v.notes.map(x=>x.display)));setText('#voicing-caption',`Suggested ${v.style==='shell'?'shell':(v.inversion?'inversion '+v.inversion:'root-position')} voicing; educational octave labels. Choose a matching playing register on your Mini Keyboard.`);}
+function scaleView(root,kind){const names=T.scale(root,kind);const hi=T.scaleHighlights(names,root,reg());showKeyboard(hi,[]);setText('#keyboard-note-readout',N(names));setText('#voicing-caption',`Scale notes across this reference window. Play the highlighted notes on your Mini Keyboard.`);return names;}
 function fillKeySelector(sel,majorMinor=true){sel.innerHTML=T.KEYS.map(k=>option(k.id,k.id+(k.mode==='major'?' major':' minor'),'C')).join('');}
 function registerEvents(cb){$('#register')?.addEventListener('change',cb);}
 function initSite(){const page=document.body.dataset.page;$$('.nav-links a').forEach(a=>{if(a.getAttribute('href')===location.pathname.split('/').pop())a.classList.add('current');if(page==='index'&&a.getAttribute('href')==='index.html')a.classList.add('current')});
